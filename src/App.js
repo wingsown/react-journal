@@ -4,6 +4,7 @@ import {
   Routes,
   Route,
   useLocation,
+  Navigate,
 } from "react-router-dom"
 import Header from "./components/Header"
 import Footer from "./components/Footer"
@@ -15,6 +16,16 @@ import Archives from "./components/Archives"
 import Country from "./components/Country"
 import Region from "./components/Region"
 import CountryRoute from "./components/CountryRoute"
+
+function PhotosRoute() {
+  const location = useLocation()
+
+  const isPhotosRoute = /^\/(photos|film)(-\d{4})?$/.test(
+    location.pathname
+  )
+
+  return isPhotosRoute ? <Photos /> : <Navigate to="/" replace />
+}
 
 function AppLayout() {
   const location = useLocation()
@@ -38,6 +49,9 @@ function AppLayout() {
           <Route path="/blogs/:id" element={<Journal />} />
 
           <Route path="/photos" element={<Photos />} />
+          <Route path="/film" element={<Photos />} />
+          
+           <Route path="*" element={<PhotosRoute />} />
           
         </Routes>
       </div>
