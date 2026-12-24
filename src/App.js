@@ -20,16 +20,14 @@ import CountryRoute from "./components/CountryRoute"
 function PhotosRoute() {
   const location = useLocation()
 
-  const isPhotosRoute = /^\/(photos|film)(-\d{4})?$/.test(
-    location.pathname
-  )
+  const isPhotosRoute = /^\/(photos|film)(-\d{4})?$/.test(location.pathname)
 
   return isPhotosRoute ? <Photos /> : <Navigate to="/" replace />
 }
 
 function AppLayout() {
   const location = useLocation()
-  const isPhotosPage = location.pathname === "/photos"
+  const isPhotosPage = /^\/(photos|film)(-\d{4})?$/.test(location.pathname)
 
   return (
     <>
